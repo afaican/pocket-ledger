@@ -8,7 +8,7 @@ with daily bank sync through Plaid. Installs to a phone's home screen (PWA). Run
 | App (React + Vite PWA) | GitHub Pages | free |
 | Database, sign-in, live updates | Supabase | free tier |
 | Bank connection and sync | Supabase Edge Functions + Plaid Trial (up to 10 bank logins) | free |
-| Daily sync timer | GitHub Actions (`.github/workflows/daily-sync.yml`) | free |
+| Daily sync timer | Supabase `pg_cron` job `daily-bank-sync` (6:38 AM New York) | free |
 
 ## How it fits together
 
@@ -28,8 +28,8 @@ with daily bank sync through Plaid. Installs to a phone's home screen (PWA). Run
    supabase secrets set PLAID_CLIENT_ID=... PLAID_SECRET=... PLAID_ENV=production APP_URL=https://<user>.github.io/<repo>/ CRON_SECRET=<random>
    ```
    In Authentication → URL Configuration, set the Site URL to the app's address.
-2. **GitHub**: Settings → Pages → Source: GitHub Actions. Settings → Secrets and variables → Actions:
-   variables `SUPABASE_URL`, `SUPABASE_ANON_KEY`; secret `CRON_SECRET` (same value as above).
+   Schedule the daily sync with `pg_cron` + `pg_net`, calling `plaid-sync` with header `x-cron-secret`.
+2. **GitHub**: Settings → Pages → Source: GitHub Actions. Put the project URL and publishable key in `.env.production`.
 3. Push to `main`. The app deploys to `https://<user>.github.io/<repo>/`.
 
 ## Local development
