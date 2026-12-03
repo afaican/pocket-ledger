@@ -1,0 +1,13 @@
+name: Daily bank sync
+on:
+  schedule:
+    - cron: "38 11 * * *"   # 6:38 AM New York time (7:38 during daylight saving)
+  workflow_dispatch:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync every connected bank
+        run: |
+          curl -sS --fail-with-body -X POST "${{ vars.SUPABASE_URL }}/functions/v1/plaid-sync" \
+            -H "x-cron-secret: ${{ secrets.CRON_SECRET }}" -H "Content-Type: application/json" -d '{}'

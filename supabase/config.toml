@@ -1,0 +1,9 @@
+project_id = "pocket-ledger"
+
+# Edge Functions verify the caller themselves (the cron job sends a shared secret instead of a user token).
+[functions.plaid-sync]
+verify_jwt = false
+[functions.plaid-link]
+verify_jwt = true
+[functions.plaid-exchange]
+verify_jwt = true
